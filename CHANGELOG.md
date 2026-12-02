@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.15
+
+### Fixed
+
+- With Payload 3.94, the edit view of a course with prices no longer crashes with "Cannot read
+  properties of undefined (reading 'singular')". Payload now derives an array's labels only when it
+  has a `label`, and the prices field's row label needs them, so `pricesField` sets
+  `labels: { singular: 'Price', plural: 'Prices' }`. Labels passed in `overrides` still win.
+
+### Changed
+
+- The dev app and tests run on Payload 3.94.2. The `payload` peer range (`^3.92.0`) is unchanged.
+
 ## 2.0.14
 
 ### Added

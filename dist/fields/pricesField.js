@@ -17,6 +17,12 @@ import { currencyField } from './currencyField.js';
     const field = {
         name: 'prices',
         type: 'array',
+        // Payload only derives labels for arrays that have a label, and the admin crashes rendering a
+        // custom RowLabel without them.
+        labels: {
+            plural: 'Prices',
+            singular: 'Price'
+        },
         maxRows,
         minRows,
         ...defaultValue && {
